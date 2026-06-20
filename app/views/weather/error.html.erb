@@ -1,0 +1,84 @@
+<div class="container mt-5 mb-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card border-0 shadow-lg bg-light">
+        <div class="card-body text-center p-5">
+          <div class="mb-4">
+            <i class="bi bi-exclamation-triangle" style="font-size: 4rem; color: #dc3545;"></i>
+          </div>
+
+          <h2 class="card-title mb-3 text-danger">
+            Weather Forecast Error
+          </h2>
+
+          <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="bi bi-exclamation-circle"></i>
+            <strong>Error:</strong> <%= flash[:error] %>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+          </div>
+
+          <% if @address_attempted.present? %>
+            <div class="mb-4 p-3 bg-white rounded border">
+              <h6 class="text-muted mb-2">Address Attempted:</h6>
+              <p class="mb-0">
+                <code><%= @address_attempted %></code>
+              </p>
+            </div>
+          <% end %>
+
+          <div class="alert alert-info mt-4" role="alert">
+            <h6 class="alert-heading mb-3">
+              <i class="bi bi-lightbulb"></i> Troubleshooting Tips:
+            </h6>
+            <ul class="mb-0 text-start">
+              <li>Check that you entered a valid address, city, or zip code</li>
+              <li>Try using a different format (e.g., "San Francisco, CA" or "94105")</li>
+              <li>Ensure your internet connection is working properly</li>
+              <li>If the error persists, please try again in a few moments</li>
+            </ul>
+          </div>
+
+          <div class="mt-5">
+            <a href="<%= weather_index_path %>" class="btn btn-primary btn-lg">
+              <i class="bi bi-arrow-left"></i> Try Another Search
+            </a>
+            <button class="btn btn-outline-secondary btn-lg ms-2" onclick="location.reload()">
+              <i class="bi bi-arrow-clockwise"></i> Retry
+            </button>
+          </div>
+
+          <hr class="my-4">
+          <p class="text-muted small">
+            <i class="bi bi-info-circle"></i>
+            If you continue to experience issues, please check the 
+            <a href="https://open-meteo.com/" target="_blank" rel="noopener">weather service status</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .card {
+    border-radius: 15px;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    padding: 0.75rem 2rem;
+  }
+
+  .btn-primary:hover {
+    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+  }
+
+  code {
+    background-color: #f8f9fa;
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: #dc3545;
+    font-weight: 500;
+  }
+</style>

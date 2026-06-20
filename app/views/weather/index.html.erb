@@ -1,0 +1,140 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card shadow-lg">
+        <div class="card-body p-5">
+          <h1 class="card-title mb-4 text-center">
+            <i class="bi bi-cloud-sun"></i> Weather Forecast
+          </h1>
+          
+          <p class="text-muted text-center mb-4">
+            Enter an address, city, or zip code to get the current weather forecast
+          </p>
+
+          <!-- Display flash messages if any -->
+          <% if flash[:error].present? %>
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+              <i class="bi bi-exclamation-circle"></i>
+              <%= flash[:error] %>
+              <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+          <% end %>
+
+          <% if flash[:success].present? %>
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+              <i class="bi bi-check-circle"></i>
+              <%= flash[:success] %>
+              <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+          <% end %>
+
+          <!-- Weather Forecast Form -->
+          <form action="<%= weather_forecast_path %>" method="post" class="needs-validation">
+            <%= hidden_field_tag :authenticity_token, form_authenticity_token %>
+            
+            <div class="mb-3">
+              <label for="address" class="form-label">
+                <strong>Enter Address, City, or Zip Code</strong>
+              </label>
+              <div class="input-group input-group-lg">
+                <input 
+                  type="text" 
+                  class="form-control" 
+                  id="address" 
+                  name="address" 
+                  placeholder="e.g., San Francisco, CA or 94105"
+                  required
+                  autocomplete="off"
+                  aria-label="Enter address for weather forecast"
+                >
+                <button 
+                  class="btn btn-primary" 
+                  type="submit"
+                  id="submitBtn"
+                >
+                  <i class="bi bi-search"></i> Get Forecast
+                </button>
+              </div>
+              <small class="form-text text-muted mt-2">
+                Supports addresses, city names, and 5-digit zip codes
+              </small>
+            </div>
+          </form>
+
+          <!-- Information Section -->
+          <div class="row mt-5">
+            <div class="col-md-4 text-center mb-3">
+              <div class="feature-box">
+                <i class="bi bi-thermometer-half" style="font-size: 2rem; color: #FF6B6B;"></i>
+                <h5 class="mt-2">Current Temperature</h5>
+                <p class="text-muted small">Real-time conditions</p>
+              </div>
+            </div>
+            <div class="col-md-4 text-center mb-3">
+              <div class="feature-box">
+                <i class="bi bi-calendar-event" style="font-size: 2rem; color: #4ECDC4;"></i>
+                <h5 class="mt-2">7-Day Forecast</h5>
+                <p class="text-muted small">Extended outlook</p>
+              </div>
+            </div>
+            <div class="col-md-4 text-center mb-3">
+              <div class="feature-box">
+                <i class="bi bi-lightning-fill" style="font-size: 2rem; color: #FFE66D;"></i>
+                <h5 class="mt-2">Smart Caching</h5>
+                <p class="text-muted small">30-minute cache</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <footer class="text-center mt-5 text-muted">
+        <small>
+          Weather data provided by Open-Meteo | 
+          <a href="https://open-meteo.com/" target="_blank" rel="noopener">Learn More</a>
+        </small>
+      </footer>
+    </div>
+  </div>
+</div>
+
+<style>
+  .feature-box {
+    padding: 20px;
+    border-radius: 8px;
+    background-color: #f8f9fa;
+    transition: transform 0.2s ease;
+  }
+
+  .feature-box:hover {
+    transform: translateY(-5px);
+    background-color: #e9ecef;
+  }
+
+  .card {
+    border: none;
+    border-radius: 15px;
+  }
+
+  .card-title {
+    color: #2c3e50;
+    font-weight: 700;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    padding: 0.75rem 2rem;
+    font-weight: 600;
+  }
+
+  .btn-primary:hover {
+    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+  }
+
+  .form-control:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+  }
+</style>

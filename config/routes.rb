@@ -1,14 +1,27 @@
+# config/routes.rb
+#
+# Weather Forecast Application Routes
+#
+# RESTful routing for weather forecast application
+# GET  /weather           - Display forecast search form
+# POST /weather/forecast  - Request and display forecast
+
 Rails.application.routes.draw do
-  # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
+  # Weather Forecast Routes
+  scope path: '/weather', controller: :weather do
+    # GET /weather - Display search form
+    get '/', action: :index, as: :weather_index
+    
+    # POST /weather/forecast - Process forecast request
+    post '/forecast', action: :forecast, as: :weather_forecast
+    
+    # GET /weather/forecast - Allow GET method as well (for shareable links)
+    get '/forecast', action: :forecast
+  end
 
-  # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
-  # Can be used by load balancers and uptime monitors to verify that the app is live.
-  get "up" => "rails/health#show", as: :rails_health_check
+  # Root route (optional)
+  root 'weather#index'
 
-  # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
-  # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
-  # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
-
-  # Defines the root path route ("/")
-  # root "posts#index"
+  # Health check endpoint (useful for monitoring/load balancers)
+  get 'health', to: proc { |env| [200, {}, ['OK']] }
 end
