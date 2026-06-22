@@ -80,5 +80,5 @@ group :test do
   gem "capybara"
   gem "selenium-webdriver"
   gem 'rspec-expectations'
-  gem 'shoulda-matchers', '~> 4.0'
+  gem 'shoulda-matchers', '~> 8.0'
 end
