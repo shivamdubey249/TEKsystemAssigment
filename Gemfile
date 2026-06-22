@@ -65,7 +65,7 @@ group :development do
   gem "web-console"
 end
 
-gem 'bootstrap', '~> 5.1.3'
+gem 'bootstrap', '~> 5.3.8'
 gem 'jquery-rails'
 
 # API and HTTP
